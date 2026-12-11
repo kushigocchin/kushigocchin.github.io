@@ -35,7 +35,7 @@ jobs:
           mkdir _site
           cp index.html privacy.html robots.txt sitemap.xml .nojekyll _site/
           cp -r img _site/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
