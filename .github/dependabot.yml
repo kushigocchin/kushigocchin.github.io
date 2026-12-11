@@ -1,0 +1,7 @@
+# GitHub Actions の部品が古くなったら、更新の提案を自動で出す（無料）
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"

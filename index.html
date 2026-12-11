@@ -2,6 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-GJdrXyqjzWxPTFysBWiQ1tXhyxJfEmudEit8rKjoF4w=' 'sha256-T8Rb4CC+zKJo0GzQb80uwLjvcxqwOqgKscHUnQltm0c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>居酒屋 串ごっちん｜宇部駅から歩いて約4分　海鮮と焼き鳥</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpolygon points=%2250,4 90,27 90,73 50,96 10,73 10,27%22 fill=%22%23e4572e%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22%3E串%3C/text%3E%3C/svg%3E">
@@ -571,17 +573,18 @@ footer p{font-size:12px;opacity:.7;letter-spacing:.1em}
 @media (max-width:760px){.mitsu{grid-template-columns:1fr}.mitsu-r{border-left:0;border-top:1px solid var(--sen);padding:24px 0 0}.mitsu .enkai-bt{align-self:stretch}}
 </style>
 <script>
-(function(){var m=document.getElementById('mitsumori');if(!m)return;var p=5000,nm='飲み放題付きコース',n=8;
+(function(){var m=document.getElementById('mitsumori');if(!m)return;var PLAN={'5000':'飲み放題付きコース','2500':'飲み放題のみ（2時間）'},MIN=1,MAX=32,p=5000,nm=PLAN['5000'],n=8;
+function cn(v){v=Math.round(Number(v));return isFinite(v)?Math.min(MAX,Math.max(MIN,v)):8}
 var bs=m.querySelectorAll('.mitsu-plan button'),r=document.getElementById('mnRange');
 function f(x){return x.toLocaleString('ja-JP')}
-function up(){document.getElementById('mnNin').textContent=n;r.value=n;document.getElementById('mnGokei').textContent=f(p*n);
+function up(){n=cn(n);document.getElementById('mnNin').textContent=n;r.value=n;document.getElementById('mnGokei').textContent=f(p*n);
 document.getElementById('mnShiki').textContent=f(p)+'円 × '+n+'名';
 document.getElementById('mnNote').textContent=p===2500?'飲み放題のみは2時間です。料理は別にご注文ください。':'料理の内容は、予約のときにご相談ください。';
 document.getElementById('mnTsutae').textContent='電話で「'+n+'名・'+nm+'」とお伝えください。';}
-bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(o){o.classList.remove('on');o.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');p=+b.dataset.p;nm=b.dataset.n;up()})});
-m.querySelector('.mn-m').addEventListener('click',function(){if(n>1){n--;up()}});
-m.querySelector('.mn-p').addEventListener('click',function(){if(n<32){n++;up()}});
-r.addEventListener('input',function(){n=+r.value;up()});up();})();
+bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(o){o.classList.remove('on');o.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');var k=String(b.dataset.p);if(!Object.prototype.hasOwnProperty.call(PLAN,k))return;p=Number(k);nm=PLAN[k];up()})});
+m.querySelector('.mn-m').addEventListener('click',function(){n=cn(n-1);up()});
+m.querySelector('.mn-p').addEventListener('click',function(){n=cn(n+1);up()});
+r.addEventListener('input',function(){n=cn(r.value);up()});up();})();
 </script>
 <style>
 .mh{font-family:var(--min);font-weight:700;font-size:clamp(20px,2.4vw,26px);letter-spacing:.16em;margin:clamp(48px,7vw,80px) 0 18px;padding-bottom:10px;border-bottom:1px solid var(--sen,rgba(0,0,0,.15))}
@@ -617,7 +620,7 @@ r.addEventListener('input',function(){n=+r.value;up()});up();})();
   <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27"/><text x="50" y="66" text-anchor="middle">串</text></svg>
   <p class="na">串ごっちん</p>
   <p style="margin-top:14px">山口県宇部市西宇部南2丁目13-20｜070-4460-7002</p>
-  <p style="margin-top:22px">© 串ごっちん</p>
+  <p style="margin-top:22px">© 串ごっちん　｜　<a href="privacy.html" style="color:inherit;text-decoration:underline">プライバシーポリシー</a></p>
 </footer>
 
 <style>

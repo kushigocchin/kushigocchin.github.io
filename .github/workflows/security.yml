@@ -1,0 +1,72 @@
+# 飲食店ホームページ 共通セキュリティチェック
+# - 公開前: 秘密情報(全履歴)・画像の位置情報・CSP・危ない書き方を検査
+# - 公開後: 本番URLを読むだけの確認（HTTPS・証明書・CSP・見えてはいけないファイル）
+# 失敗すると GitHub から登録メールに通知が届きます。
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 0 * * 1"   # 毎週月曜 9:17（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepublish:
+    name: 公開前チェック
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --disable-pip-version-check pillow==11.3.0
+      - name: 検査
+        env:
+          SECURITY_REPORT: security-report.json
+        run: python tools/security/security_check.py check --history
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-report-prepublish
+          path: security-report.json
+          retention-days: 30
+
+  live:
+    name: 公開後チェック
+    needs: prepublish
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 反映を待つ（push のときだけ）
+        if: github.event_name == 'push'
+        run: sleep 150
+      - name: 本番を確認（読むだけ）
+        env:
+          SECURITY_REPORT: security-report-live.json
+        run: python tools/security/security_check.py live
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-report-live
+          path: security-report-live.json
+          retention-days: 30

@@ -1,0 +1,25 @@
+{
+  "site_name": "居酒屋 串ごっちん",
+  "live_url": "https://kushigocchin.github.io/",
+  "site_host": "kushigocchin.github.io",
+  "html_files": ["index.html", "privacy.html"],
+  "skip_dirs": [".github", "tools"],
+  "max_file_mb": 5,
+  "referrer": "strict-origin-when-cross-origin",
+  "csp": {
+    "style_src": ["'unsafe-inline'", "https://fonts.googleapis.com"],
+    "font_src": ["https://fonts.gstatic.com"],
+    "img_src": ["data:"],
+    "connect_src": [],
+    "frame_src": ["'none'"],
+    "form_action": ["'none'"]
+  },
+  "allowed_resource_hosts": ["fonts.googleapis.com", "fonts.gstatic.com"],
+  "allowed_link_hosts": ["www.instagram.com", "www.google.com", "kushigocchin.github.io"],
+  "must_404": ["/.git/HEAD", "/.env", "/.git/config"],
+  "required_snippets": [
+    {"text": "tel:07044607002", "why": "電話予約のリンクが消えている", "severity": "HIGH", "files": ["index.html"]},
+    {"text": "id=\"mitsumori\"", "why": "宴会見積もりが消えている", "severity": "HIGH", "files": ["index.html"]},
+    {"text": "application/ld+json", "why": "検索用の店舗情報（JSON-LD）が消えている", "severity": "MEDIUM", "files": ["index.html"]}
+  ]
+}
