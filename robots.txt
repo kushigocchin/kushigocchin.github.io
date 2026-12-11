@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kushigocchin.github.io/sitemap.xml
