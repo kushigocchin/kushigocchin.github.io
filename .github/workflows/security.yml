@@ -4,9 +4,8 @@
 # 失敗すると GitHub から登録メールに通知が届きます。
 name: security
 
+# push（公開）のときの検査は publish.yml で行う
 on:
-  push:
-    branches: [main]
   pull_request:
   schedule:
     - cron: "17 0 * * 1"   # 毎週月曜 9:17（日本時間）
@@ -57,9 +56,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 反映を待つ（push のときだけ）
-        if: github.event_name == 'push'
-        run: sleep 150
       - name: 本番を確認（読むだけ）
         env:
           SECURITY_REPORT: security-report-live.json

@@ -1,0 +1,71 @@
+# 公開の流れ：検査 → 合格したものだけ公開 → 本番を確認
+# 検査に落ちたときは公開せず、前の版がそのまま残ります（通知メールが届きます）。
+name: publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: 公開前チェック
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --disable-pip-version-check pillow==11.3.0
+      - name: 検査
+        run: python tools/security/security_check.py check --history
+      - name: 公開するファイルだけを集める（tools や .github は公開しない）
+        run: |
+          mkdir _site
+          cp index.html privacy.html robots.txt sitemap.xml .nojekyll _site/
+          cp -r img _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: 公開
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  live:
+    name: 公開後チェック
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sleep 60
+      - name: 本番を確認（読むだけ）
+        run: python tools/security/security_check.py live
