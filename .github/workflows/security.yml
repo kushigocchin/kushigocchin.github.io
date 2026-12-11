@@ -37,7 +37,7 @@ jobs:
           SECURITY_REPORT: security-report.json
         run: python tools/security/security_check.py check --history
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: security-report-prepublish
           path: security-report.json
@@ -61,7 +61,7 @@ jobs:
           SECURITY_REPORT: security-report-live.json
         run: python tools/security/security_check.py live
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: security-report-live
           path: security-report-live.json
